@@ -26,7 +26,7 @@ Comentario
                 <option value="franco">Franco</option>
                 <option value="juan carlos">Juan Carlos</option>
                 <option value="carolina">Carolina</option>
-                <option value="iván">Iván</option>
+                <option value="ivan">Iván</option>
             </select></label>
             <br>
             <br>

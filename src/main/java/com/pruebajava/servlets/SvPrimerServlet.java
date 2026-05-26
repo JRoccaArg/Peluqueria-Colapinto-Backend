@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @WebServlet("/SvPrimerServlet") // Esta es la URL para entrar desde el navegador
 public class SvPrimerServlet extends HttpServlet {
@@ -26,7 +27,7 @@ public class SvPrimerServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        List<Turno> listaTurnos = new ArrayList<>();
+        List<Turno> listaTurnos = TurnoDAO.listarTodos();
        /* listaTurnos.add(new Turno("juan cruz","patricio","teñido",null,null,null,"13:30"));
         listaTurnos.add(new Turno("martina lopez","carolina","corte","ondulacion",null,null,"14:00"));
         listaTurnos.add(new Turno("franco diaz","iván","corte",null,"alisado",null,"15:00"));
@@ -46,7 +47,7 @@ public class SvPrimerServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String nombre = request.getParameter("nombre");
+        String nombre = request.getParameter("nombre").toLowerCase(Locale.ROOT);
         String estilista = request.getParameter("estilista");
 
         boolean corte = request.getParameter("corte") != null;
